@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JNNCE Smart Campus Navigation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #172554;
+}
+
+.hidden { display: none !important; }
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg,#102d59,#2563eb);
+}
+
+.auth-box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 410px;
+    box-shadow: 0 10px 35px #0003;
+}
+
+.logo {
+    text-align: center;
+    font-size: 45px;
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin: 10px 0;
+    color: #123b70;
+}
+
+.auth-box p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+header {
+    background: #123b70;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 { font-size: 21px; }
+
+.logout {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    background: white;
+    color: #123b70;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#1d4ed8,#0e7490);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 { margin-bottom: 10px; }
+
+.search {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.search select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.map-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.directions {
+    display: none;
+    background: #dbeafe;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 2;
+}
+
+.map-link {
+    display: inline-block;
+    background: #123b70;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.facilities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.facility {
+    background: white;
+    padding: 22px 12px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+}
+
+.facility:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.facility span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #123b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section class="auth-page" id="loginPage">
+<div class="auth-box">
+
+    <div class="logo">🎓</div>
+
+    <h1>JNNCE Navigator</h1>
+    <p>Welcome to Smart Campus Navigation</p>
+
+    <form id="loginForm">
+        <input type="email" id="loginEmail"
+        placeholder="Student Email" required>
+
+        <input type="password" id="loginPassword"
+        placeholder="Password" required>
+
+        <button class="primary-btn" type="submit">
+            Login
+        </button>
+    </form>
+
+    <div class="switch">
+        New student?
+        <a onclick="showSignup()">Create Account</a>
+    </div>
+
+    <div class="error" id="loginError"></div>
+</div>
+</section>
+
+
+<!-- SIGNUP PAGE -->
+
+<section class="auth-page hidden" id="signupPage">
+<div class="auth-box">
+
+    <div class="logo">🎓</div>
+
+    <h1>Create Account</h1>
+    <p>Register for JNNCE Campus Navigator</p>
+
+    <form id="signupForm">
+
+        <input type="text" id="studentName"
+        placeholder="Full Name" required>
+
+        <input type="email" id="signupEmail"
+        placeholder="Email Address" required>
+
+        <input type="password" id="signupPassword"
+        placeholder="Create Password (minimum 6 characters)"
+        minlength="6" required>
+
+        <button class="primary-btn" type="submit">
+            Sign Up
+        </button>
+
+    </form>
+
+    <div class="switch">
+        Already registered?
+        <a onclick="showLogin()">Login</a>
+    </div>
+
+    <div class="error" id="signupError"></div>
+</div>
+</section>
+
+
+<!-- MAIN DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<header>
+    <h2>🎓 JNNCE Campus Navigator</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Hello, <span id="displayName">Student</span>!</h1>
+        <p>Explore your campus and find your destination easily.</p>
+    </div>
+
+    <!-- SEARCH DESTINATION -->
+
+    <div class="search">
+        <h2>📍 Find Your Destination</h2>
+
+        <select id="destination">
+            <option value="">Select Campus Location</option>
+            <option>Library</option>
+            <option>Computer Science Block</option>
+            <option>Information Science Block</option>
+            <option>Civil Engineering Block</option>
+            <option>Electronics and Communication Block</option>
+            <option>Telecommunication Block</option>
+            <option>Electrical and Electronics Block</option>
+            <option>Chemistry Block</option>
+            <option>Canteen</option>
+            <option>Cricket Ground</option>
+            <option>Admin Block</option>
+            <option>College Main Gate</option>
+        </select>
+
+        <button onclick="findDestination()">
+            Search Location
+        </button>
+
+        <div class="directions" id="directions"></div>
+    </div>
+
+
+    <!-- GOOGLE MAP -->
+
+    <div class="map-box">
+
+        <h2>🗺️ Google Campus Map</h2>
+
+        <p>Jawaharlal Nehru New College of Engineering,
+        Navule, Shivamogga</p>
+
+        <iframe
+        id="googleMap"
+        src="https://maps.google.com/maps?q=JNNCE%20Navule%20Shivamogga&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        allowfullscreen>
+        </iframe>
+
+        <a class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=JNNCE+Navule+Shivamogga"
+        target="_blank">
+            Open Google Maps
+        </a>
+
+    </div>
+
+
+    <!-- CAMPUS FACILITIES -->
+
+    <h2>🏫 Campus Facilities</h2>
+
+    <div class="facilities">
+
+        <div class="facility" onclick="choose('Library')">
+            <span>📚</span>
+            <b>Library</b>
+        </div>
+
+        <div class="facility" onclick="choose('Computer Science Block')">
+            <span>💻</span>
+            <b>CSE Block</b>
+        </div>
+
+        <div class="facility" onclick="choose('Information Science Block')">
+            <span>🏢</span>
+            <b>ISE Block</b>
+        </div>
+
+        <div class="facility" onclick="choose('Canteen')">
+            <span>🍽️</span>
+            <b>Canteen</b>
+        </div>
+
+        <div class="facility" onclick="choose('Cricket Ground')">
+            <span>🏏</span>
+            <b>Sports Ground</b>
+        </div>
+
+        <div class="facility" onclick="choose('Auditorium')">
+            <span>🎤</span>
+            <b>Auditorium</b>
+        </div>
+
+        <div class="facility" onclick="choose('Admin Block')">
+            <span>🏛️</span>
+            <b>Admin Block</b>
+        </div>
+
+        <div class="facility" onclick="choose('Civil Engineering Block')">
+            <span>🏗️</span>
+            <b>Civil Block</b>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>JNNCE Smart Campus Navigation System</p>
+    <p>Designed for Students | 2026</p>
+</footer>
+
+</section>
+
+
+<script>
+
+// LOGIN AND SIGNUP DEMONSTRATION
+// For real student accounts, connect Firebase Authentication.
+
+function showSignup() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.remove("hidden");
+}
+
+function showLogin() {
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+}
+
+function openDashboard(name) {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("signupPage").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("displayName").textContent = name;
+}
+
+// Demo-only account storage.
+// Do not use plain-text passwords in a production website.
+
+let demoUser = null;
+
+document.getElementById("signupForm").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("studentName").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+
+    if (password.length < 6) {
+        document.getElementById("signupError").textContent =
+        "Password must contain at least 6 characters.";
+        return;
+    }
+
+    demoUser = {name, email, password};
+
+    alert("Account created successfully! Please login.");
+
+    document.getElementById("signupForm").reset();
+    document.getElementById("signupError").textContent = "";
+
+    showLogin();
+});
+
+document.getElementById("loginForm").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if (demoUser &&
+        demoUser.email === email &&
+        demoUser.password === password) {
+
+        openDashboard(demoUser.name);
+
+    } else {
+        document.getElementById("loginError").textContent =
+        "No matching demo account. Please sign up first.";
+    }
+});
+
+function logout() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("loginForm").reset();
+}
+
+
+// CAMPUS NAVIGATION
+
+function choose(place) {
+    document.getElementById("destination").value = place;
+    findDestination();
+}
+
+function findDestination() {
+
+    const destination =
+    document.getElementById("destination").value;
+
+    const directions =
+    document.getElementById("directions");
+
+    if (!destination) {
+        alert("Please select a destination!");
+        return;
+    }
+
+    const college = "JNNCE, Navule, Shivamogga";
+
+    const googleURL =
+    "https://www.google.com/maps/dir/?api=1&origin=" +
+    encodeURIComponent(college) +
+    "&destination=" +
+    encodeURIComponent(destination + ", JNNCE, Navule, Shivamogga") +
+    "&travelmode=walking";
+
+    directions.style.display = "block";
+
+    directions.innerHTML = `
+        <h3>📍 Destination Found</h3>
+        <p><b>College:</b> JNNCE</p>
+        <p><b>Destination:</b> ${destination}</p>
+        <p>Open Google Maps to view available directions.</p>
+        <a class="map-link"
+        href="${googleURL}" target="_blank">
+        Get Directions on Google Maps
+        </a>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
